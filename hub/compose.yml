@@ -9,7 +9,8 @@ services:
     ports: ["127.0.0.1:${HUB_PG_PORT:-15495}:5432"]
     volumes: ["hub_pg:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U yunfan -d hub"]
+      # The init-only server accepts Unix sockets before TCP is available.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "yunfan", "-d", "hub"]
       interval: 2s
       timeout: 3s
       retries: 40

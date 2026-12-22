@@ -5,12 +5,20 @@ import {workRoot,oaConfig,serviceConfig,officeService} from '../installation.mjs
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {DatabaseSync} from 'node:sqlite'
+import {parse} from 'yaml'
 import {workspace} from './agent-fixture.mjs'
 import {invoiceArchive} from '../travel-desk.mjs'
 import {hash} from '../core.mjs'
 
 const root=join(import.meta.dirname,'../..')
 const source=file=>readFileSync(join(root,file),'utf8')
+
+test('首次启动等待 PostgreSQL 正式开放 TCP，初始化用的临时套接字不算就绪',()=>{
+  for(const file of ['hub/compose.yml','hub/compose.app.yml']){
+    const probe=parse(source(file)).services.db.healthcheck.test
+    assert.deepEqual(probe.slice(0,4),['CMD','pg_isready','-h','127.0.0.1'])
+  }
+})
 
 test('启动器和命令行共用一个服务，健康检查可以辨别目标运行组件',async t=>{
   assert.equal(JSON.parse(source('package.json')).scripts.start,'node hub/launch.mjs')

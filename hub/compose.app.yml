@@ -18,7 +18,8 @@ services:
     volumes: ["pg:/var/lib/postgresql/data","pg_auth:/auth/pg:ro"]
     entrypoint: ["/bin/sh","-ec","export POSTGRES_PASSWORD=$$(cat /auth/pg/key); exec docker-entrypoint.sh postgres"]
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U yunfan -d hub"]
+      # Wait for the final TCP server, not the temporary initialization socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "yunfan", "-d", "hub"]
       interval: 3s
       timeout: 3s
       retries: 35
