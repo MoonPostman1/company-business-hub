@@ -1,0 +1,21 @@
+# Source allow-list. Never send credentials, test records or the desktop
+# installation as build context, even when a developer has local files.
+**
+!package.json
+!package-lock.json
+!*.mjs
+!harness/
+!harness/*.mjs
+!harness/plugin/
+!harness/plugin/index.js
+!oa/
+!oa/*.js
+!public/
+!public/*.js
+!public/index.html
+!public/style.css
+!vercel/
+!vercel/harness.mjs
+**/*.local.*
+**/*.test.*
+**/.*

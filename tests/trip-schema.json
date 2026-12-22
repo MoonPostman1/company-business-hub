@@ -1,0 +1,92 @@
+{
+  "form_code": "TRIP",
+  "fields": [
+    {
+      "key": "destination",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "start_date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "end_date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "purpose",
+      "type": "textarea",
+      "required": true
+    },
+    {
+      "key": "visit_target",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "transport_mode",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "飞机",
+        "高铁",
+        "其他"
+      ]
+    },
+    {
+      "key": "transport_budget",
+      "type": "money",
+      "required": true
+    },
+    {
+      "key": "lodging_per_night",
+      "type": "money",
+      "required": true
+    },
+    {
+      "key": "nights",
+      "type": "int",
+      "required": false
+    },
+    {
+      "key": "local_transport_budget",
+      "type": "money",
+      "required": true
+    },
+    {
+      "key": "over_standard_reason",
+      "type": "textarea",
+      "required": false
+    }
+  ],
+  "rules": [
+    {
+      "code": "R-GEN-01",
+      "kind": "拒绝",
+      "content": "必填字段不能为空；日期用 YYYY-MM-DD；金额、数量必须是正数；枚举字段只能选给定的值。"
+    },
+    {
+      "code": "R-TRP-01",
+      "kind": "拒绝",
+      "content": "出发日期至少在提交日之后 1 天，不接受事后补申请。"
+    },
+    {
+      "code": "R-TRP-02",
+      "kind": "拒绝／加签",
+      "content": "住宿单价超过标准的，必须填写超标说明，审批链自动加部门负责人；不填超标说明的不予提交。"
+    },
+    {
+      "code": "R-TRP-03",
+      "kind": "拒绝",
+      "content": "市内交通预算不超过每人每日 150 元 × 出差天数（P10 及以上不设上限）。"
+    },
+    {
+      "code": "R-TRP-04",
+      "kind": "加签",
+      "content": "按预算合计：≤3000 元：直属主管；≤10000 元：直属主管→部门负责人；以上：直属主管→部门负责人→分管副总裁。"
+    }
+  ]
+}

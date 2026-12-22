@@ -1,0 +1,10 @@
+{
+  "name": "dsh-lzx-hub",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  }
+}

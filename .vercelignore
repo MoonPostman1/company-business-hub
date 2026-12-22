@@ -1,0 +1,17 @@
+# Never include the operator's local credentials or working files.
+secrets/
+**/secrets/
+**/.secrets/
+.tmp/
+**/*.key
+**/*.env
+**/.env*
+**/*.sqlite*
+**/*.db
+**/*.local
+**/*credentials*
+**/*.log
+evidence/
+outputs/
+*Work产出/
+* Work 总启动器.app/

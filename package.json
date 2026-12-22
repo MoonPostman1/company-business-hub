@@ -1,0 +1,24 @@
+{
+  "name": "lzx-work",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node hub/launch.mjs",
+    "test": "node --test tests/*.test.mjs hub/test/*.test.mjs",
+    "test:hub:browser": "node hub/test/browser.mjs && node hub/test/travel-browser.mjs",
+    "test:hub": "node --test hub/test/*.test.mjs",
+    "test:hub:pg": "HUB_INTEGRATION=1 node --test hub/test/*.test.mjs",
+    "hub:recovery": "node hub/recovery.mjs",
+    "hub:paths": "node hub/infra.mjs --paths",
+    "hub:doctor": "node hub/diagnose.mjs",
+    "hub:deploy": "node hub/deployment.mjs",
+    "test:hub:load": "node hub/test/load.mjs",
+    "test:hub:docker": "node hub/test/containers.mjs",
+    "check": "node --test hub/test/harness.test.mjs",
+    "build:launcher": "zsh native/launcher/build.zsh"
+  }
+}

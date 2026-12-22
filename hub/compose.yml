@@ -1,0 +1,21 @@
+name: yunfan-hub-v1
+services:
+  db:
+    image: paradedb/paradedb:v0.25.11-pg17
+    environment:
+      POSTGRES_USER: yunfan
+      POSTGRES_DB: hub
+      POSTGRES_PASSWORD: ${HUB_DB_PASSWORD:?missing}
+    ports: ["127.0.0.1:${HUB_PG_PORT:-15495}:5432"]
+    volumes: ["hub_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yunfan -d hub"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  cache:
+    image: redis:7.0-alpine
+    ports: ["127.0.0.1:${HUB_REDIS_PORT:-16395}:6379"]
+    command: ["redis-server","--requirepass","${HUB_CACHE_PASSWORD:?missing}","--save","","--appendonly","no"]
+volumes:
+  hub_pg:

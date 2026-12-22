@@ -1,0 +1,75 @@
+# No host mounts. Separate volumes per environment, including local keys.
+services:
+  prepare:
+    profiles: ["setup"]
+    image: "${YF_IMAGE:?}"
+    pull_policy: never
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    command: ["node","volume-init.mjs"]
+    volumes: ["pg_auth:/auth/pg","cache_auth:/auth/cache","data:/data"]
+  db:
+    image: paradedb/paradedb:v0.25.11-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yunfan
+      POSTGRES_DB: hub
+    volumes: ["pg:/var/lib/postgresql/data","pg_auth:/auth/pg:ro"]
+    entrypoint: ["/bin/sh","-ec","export POSTGRES_PASSWORD=$$(cat /auth/pg/key); exec docker-entrypoint.sh postgres"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U yunfan -d hub"]
+      interval: 3s
+      timeout: 3s
+      retries: 35
+  cache:
+    image: redis:7.0-alpine
+    user: "1000:1000"
+    restart: unless-stopped
+    volumes: ["cache_auth:/auth/cache:ro"]
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        umask 077
+        echo "requirepass $$(cat /auth/cache/key)" > /tmp/cache.conf
+        exec redis-server /tmp/cache.conf --save "" --appendonly no
+    read_only: true
+    tmpfs: ["/tmp:mode=1777,size=16m"]
+    healthcheck:
+      test: ["CMD-SHELL","REDISCLI_AUTH=$$(cat /auth/cache/key) redis-cli ping | grep -q PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    image: "${YF_IMAGE:?}"
+    pull_policy: never
+    restart: unless-stopped
+    user: "1000:1000"
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    tmpfs: ["/tmp:mode=1777,size=256m"]
+    ports: ["127.0.0.1:${YF_PORT:?}:3095"]
+    volumes: ["data:/data","pg_auth:/auth/pg:ro","cache_auth:/auth/cache:ro"]
+    environment:
+      HUB_LOCAL_PORT: "${YF_PORT:?}"
+      HUB_ENV: "${YF_ENV:?}"
+      HUB_RESTORE_SPACE: "${YF_RESTORE_SPACE:-}"
+      NODE_ENV: "${YF_ENV:?}"
+      OMP_THREAD_LIMIT: "2"
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","container.mjs","health"]
+      interval: 10s
+      timeout: 4s
+      retries: 8
+      start_period: 20s
+volumes:
+  pg:
+  pg_auth:
+  cache_auth:
+  data:
