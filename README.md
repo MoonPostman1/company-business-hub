@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-087965?style=flat-square" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/DSH-0.3.0--rc.1-0b6ff4?style=flat-square" alt="DeepSeek Harness 0.3.0-rc.1">
   <img src="https://img.shields.io/badge/Node.js-22.18%2B-339933?style=flat-square&amp;logo=node.js&amp;logoColor=white" alt="Node.js 22.18+">
   <img src="https://img.shields.io/badge/PostgreSQL-17-336791?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL 17">
@@ -149,6 +150,12 @@ npm run test:hub:browser
 ```
 
 数据库测试需要本机数据库与 Redis 服务，浏览器测试需要 Chrome。要单独验证 Docker 首次安装和备份恢复，可运行 `npm run test:hub:docker`。更多命令见[使用手册](hub/README.md)。
+
+## 开源许可
+
+LZX Work 的自有代码采用 [MIT 许可证](LICENSE)。欢迎使用、修改和商用。分发代码或其实质性部分时，请保留原版权声明和许可文本。
+
+所用的第三方组件分别遵循各自的许可，详见[第三方组件说明](THIRD_PARTY_NOTICES.md)。云端模型和外部 OA 需要自行配置。个人 OA 的差旅材料导出还依赖额外的本地文档运行环境。
 
 ## 反馈与协作
 
